@@ -28,7 +28,7 @@
 	},
 	"dependencies": {
 		"bindings": "^1.5.0",
-		"cmake-js": "^8.0.0",
+		"cmake-js": "^9.0.0",
 		"node-addon-api": "^8.9.2"
 	},
 	"devDependencies": {
