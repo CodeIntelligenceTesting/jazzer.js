@@ -124,7 +124,10 @@ export async function initFuzzing(
 	// Dynamic import works only with javascript files, so we have to manually specify the directory with the
 	// transpiled bug detector files.
 	const possibleBugDetectorFiles = getFilteredBugDetectorPaths(
-		path.join(__dirname, "../../bug-detectors/dist/internal"),
+		path.join(
+			path.dirname(require.resolve("@jazzer.js/bug-detectors")),
+			"internal",
+		),
 		options.get("disableBugDetectors"),
 	);
 
