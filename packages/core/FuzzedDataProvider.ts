@@ -609,8 +609,10 @@ export class FuzzedDataProvider {
 	): bigint {
 		let min, max;
 		if (isSigned) {
-			min = BigInt(-(2 ** (maxNumBytes * 8 - 1)));
-			max = BigInt(2 ** (maxNumBytes * 8 - 1) - 1);
+			// BigInt arithmetic: these bounds exceed Number precision above 6 bytes
+			const limit = BigInt(1) << BigInt(maxNumBytes * 8 - 1);
+			min = -limit;
+			max = limit - BigInt(1);
 		} else {
 			min = BigInt(0);
 			max = (BigInt(1) << BigInt(maxNumBytes * 8)) - BigInt(1);

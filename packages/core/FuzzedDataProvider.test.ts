@@ -87,6 +87,15 @@ describe("FuzzedDataProvider checks", () => {
 		expect(data.remainingBytes).toBe(0);
 	});
 
+	it("consumeBigIntegral stays within the byte limit when signed", () => {
+		// 2 ** 55 - 1 is not a safe integer, so it must not be computed as a number
+		for (let bytes = 1; bytes <= 16; bytes++) {
+			const data = new FuzzedDataProvider(Buffer.alloc(32, 0xff));
+			data.consumeBigIntegral(bytes, true);
+			expect(data.remainingBytes).toBe(32 - bytes);
+		}
+	});
+
 	it("consumeBigIntegralInRange", () => {
 		const data = new FuzzedDataProvider(Data);
 		expect(data.consumeBigIntegralInRange(BigInt(0), BigInt(255))).toBe(
